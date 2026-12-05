@@ -1,0 +1,33 @@
+[package]
+name = "persistent_connection"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/nabisan/persistent_connection"
+
+[dependencies]
+async_kernel = { git = "https://github.com/nabisan/async_kernel", tag = "v0.3.0" }
+time_ns = { git = "https://github.com/nabisan/time_ns", tag = "v0.2.0" }
+
+[dev-dependencies]
+expect_test = { git = "https://github.com/nabisan/expect_test", tag = "v0.1.0" }
+
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+must_use_candidate = "allow"
+missing_panics_doc = "allow"
+missing_errors_doc = "allow"
+
+[[test]]
+name = "transcript"
+harness = false
+
+[[bench]]
+name = "connected"
+harness = false
