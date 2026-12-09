@@ -1,19 +1,11 @@
 #+OPTIONS: ^:nil
 
-persistent_connection: keep one live connection to a server for async_kernel.
-Reconnects with a randomized delay after failure or close, dedups repeated
-errors, and reports every transition as an event. Generic over the connection
-type; async_rpc::persistent::tcp is the RPC-over-TCP instance.
+persistent_connection: One live connection to a server for async_kernel.
+
+Randomized retry delay, deduplicated errors, every transition an event;
+generic over the connection type.
 
 Architectures: x86_64, arm64.
-
-#+begin_src rust
-let mut config = Config::new("quotes");
-config.on_event = Box::new(|e| Box::pin(async move { log(&e) }));
-let p = Persistent::new(&h, config, || async { lookup().await }, |addr| connect(addr));
-let conn = p.connected().await.ok_or(Closed)?;
-p.close().await;
-#+end_src
 
 #+begin_src sh
 make check
